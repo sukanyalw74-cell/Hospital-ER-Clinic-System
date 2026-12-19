@@ -41,6 +41,21 @@ public:
 			this->arr[i] = custom.arr[i];
 		}
 	}
+
+    bool removeAt(int index)
+        {
+            if (index < 0 || index >= currentSize)
+            {
+                return false;
+            }
+            for (int i = index; i < currentSize; ++i)
+            {
+                arr[i] = arr[i + 1];
+            }
+
+            currentSize--;
+            return true;
+        }
 	void clear()
 	{
 		delete[] arr;

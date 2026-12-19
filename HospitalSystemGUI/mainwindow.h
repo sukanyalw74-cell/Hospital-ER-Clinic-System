@@ -4,9 +4,9 @@
 #include <QMainWindow>
 #include <QTableWidget>
 #include <QPushButton>
-//#include "DataBase/HospitalDatabase.h"
-#include "../DataBase/HospitalDatabase.h"
-#include "../Services/HospitalService.h"
+
+//#include "../DataBase/HospitalDatabase.h"
+//#include "../Services/HospitalService.h"
 #include "../Controller/HospitalController.h"
 
 QT_BEGIN_NAMESPACE
@@ -33,6 +33,10 @@ private slots:
     void on_btnShowAll_clicked();
     void on_btnDischarge_clicked();
     void on_tableWardPatients_cellClicked(int row, int column);
+
+    void on_btnAddDoctor_clicked();
+    void on_btnDeleteDoctor_clicked();
+    void on_tableDoctors_cellClicked(int row, int column);
 
 private:
     Ui::MainWindow *ui;

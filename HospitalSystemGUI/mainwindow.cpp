@@ -19,7 +19,6 @@ MainWindow::MainWindow(QWidget *parent)
         t->setSelectionBehavior(QAbstractItemView::SelectRows);
     }
 
-    // البدء بصفحة Dashboard وتلوين زرارها بالأزرق
     ui->stackedWidget->setCurrentIndex(0);
     setActiveNavButton(ui->btnNavDashboard);
 
@@ -32,7 +31,6 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-// دالة لتمييز الزرار النشط في القائمة الجانبية باللون الأزرق زي الصورة
 void MainWindow::setActiveNavButton(QPushButton* activeBtn)
 {
     QList<QPushButton*> navBtns = { ui->btnNavDashboard, ui->btnNavRegister, ui->btnNavArchive, ui->btnNavWards };
@@ -176,7 +174,7 @@ void MainWindow::on_btnRegister_clicked()
         ui->txtName->clear();
         ui->txtDiagnosis->clear();
         refreshAllUI();
-        on_btnNavDashboard_clicked(); // يرجعك للداشبورد تلقائي بعد التسجيل
+        on_btnNavDashboard_clicked();
     } else {
         QMessageBox::warning(this, "Validation Error", QString::fromStdString(res.message));
     }
@@ -252,3 +250,49 @@ void MainWindow::on_btnDischarge_clicked()
     }
 }
 
+void MainWindow::on_tableDoctors_cellClicked(int row, int column)
+{
+    Q_UNUSED(column);
+    QTableWidgetItem* idItem = ui->tableDoctors->item(row, 0);
+    if (idItem != nullptr) {
+        ui->txtDeleteDoctorId->setText(idItem->text());
+    }
+}
+
+void MainWindow::on_btnAddDoctor_clicked()
+{
+    std::string name = ui->txtDocName->text().toStdString();
+    std::string gender = ui->cmbDocGender->currentText().toStdString();
+    std::string specialty = ui->txtDocSpecialty->text().toStdString();
+
+    ActionResult res = controller.addDoctor(name, gender, specialty);
+    if (res.success) {
+        QMessageBox::information(this, "Success", QString::fromStdString(res.message));
+        ui->txtDocName->clear();
+        ui->txtDocSpecialty->clear();
+        populateDoctorComboBoxes();
+        refreshAllUI();
+    } else {
+        QMessageBox::warning(this, "Validation Error", QString::fromStdString(res.message));
+    }
+}
+
+void MainWindow::on_btnDeleteDoctor_clicked()
+{
+    bool ok;
+    int id = ui->txtDeleteDoctorId->text().toInt(&ok);
+    if (!ok || id <= 0) {
+        QMessageBox::warning(this, "Invalid Input", "Please select a doctor from the table or enter a valid numeric ID.");
+        return;
+    }
+
+    ActionResult res = controller.deleteDoctorById(id);
+    if (res.success) {
+        QMessageBox::information(this, "Deleted", QString::fromStdString(res.message));
+        ui->txtDeleteDoctorId->clear();
+        populateDoctorComboBoxes();
+        refreshAllUI();
+    } else {
+        QMessageBox::warning(this, "Error", QString::fromStdString(res.message));
+    }
+}

@@ -30,6 +30,7 @@ public:
 	void loadFromFile();
 	void saveToFile() const;
 
+    bool deleteDoctorById(int doctorId);
 	AVL_Tree<Patient>& getAllPatients();
 	EmergencyQueue<Patient>& getEmergencyQueue();
 	WardLinkedList<Patient>& getAdmittedPatients();

@@ -15,6 +15,8 @@ public:
 	Patient registerPatient(const std::string& name, int age, const std::string& gender,
 		int severityLevel, const std::string& diagnosis,
 		const std::string& status, int assignedDoctorId);
+    Doctor registerDoctor(const std::string& name, const std::string& gender, const std::string& specialty);
+    bool deleteDoctorById(int doctorId);
 
 	bool treatNextEmergencyPatient(const std::string& newStatus, int doctorId, Patient& treatedPatient);
 

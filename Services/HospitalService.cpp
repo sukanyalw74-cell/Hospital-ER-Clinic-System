@@ -41,7 +41,20 @@ Patient HospitalService::registerPatient(const std::string& name, int age, const
 	db.saveToFile();
 	return newPatient;
 }
+Doctor HospitalService::registerDoctor(const std::string& name, const std::string& gender, const std::string& specialty)
+{
+    int newId = db.generateDoctorId();
 
+    Doctor newDoctor(newId, name, gender, specialty, true, 0);
+    db.getDoctors().push_back(newDoctor);
+
+    db.saveToFile();
+    return newDoctor;
+}
+bool HospitalService::deleteDoctorById(int doctorId)
+{
+    return db.deleteDoctorById(doctorId);
+}
 bool HospitalService::treatNextEmergencyPatient(const std::string& newStatus, int doctorId, Patient& treatedPatient)
 {
 	if (!db.getEmergencyQueue().dequeue(treatedPatient))

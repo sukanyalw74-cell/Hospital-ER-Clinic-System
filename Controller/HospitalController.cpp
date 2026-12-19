@@ -91,7 +91,46 @@ ActionResult HospitalController::dischargePatientFromWard(int patientId)
 
         return { false, "Patient ID " + std::to_string(patientId) + " was not found in the ward." };
 }
+ActionResult HospitalController::addDoctor(const std::string& name,
+                                           const std::string& gender, const std::string& specialty)
+{
+    std::string cleanName = trim(name);
+    std::string cleanSpecialty = trim(specialty);
+    if (cleanName.empty()) {
+        return { false, "Doctor name cannot be empty." };
+    }
+    if (cleanName.substr(0, 3) != "Dr.")
+    {
+        cleanName = "Dr. " + cleanName;
+    }
+    if (cleanSpecialty.empty())
+    {
+        return { false, "Specialty cannot be empty." };
+    }
+    if (containsPipe(cleanName) || containsPipe(cleanSpecialty)) {
+        return { false, "Text fields cannot contain the '|' character." };
+    }
 
+    if (gender != "Male" && gender != "Female") {
+        return { false, "Please select a valid gender (Male or Female)." };
+    }
+    Doctor created = service.registerDoctor(name, gender, specialty);
+
+    return { true, "Doctor" + created.getName() + "' registered successfully with ID: " + std::to_string(created.getId()) };
+}
+ActionResult HospitalController::deleteDoctorById(int doctorId)
+{
+    if (doctorId <= 0)
+    {
+        return { false, "Invalid Doctor ID" };
+    }
+    bool d = service.deleteDoctorById(doctorId);
+    if (!d)
+    {
+        return {d, "Doctor not found" };
+    }
+    return { d, "Doctor Deleted successfully" };
+}
 Patient* HospitalController::searchPatient(int patientId)
 {
     if (patientId <= 0)

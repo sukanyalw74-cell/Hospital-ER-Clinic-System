@@ -22,6 +22,9 @@ public:
     ActionResult addPatient(const std::string& name, int age, const std::string& gender,
         int severityLevel, const std::string& diagnosis,
         const std::string& status, int assignedDoctorId);
+    ActionResult addDoctor(const std::string& name, const std::string& gender,
+              const std::string& specialty);
+    ActionResult deleteDoctorById(int doctorId);
 
     ActionResult processNextEmergency(const std::string& decision, int doctorId);
     ActionResult dischargePatientFromWard(int patientId);

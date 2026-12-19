@@ -126,6 +126,17 @@ void HospitalDatabase::saveToFile() const
     file.close();
 }
 
+bool HospitalDatabase::deleteDoctorById(int doctorId) {
+    for (int i = 0; i < doctors.getSize(); i++) {
+        if (doctors.get(i).getId() == doctorId) {
+            doctors.removeAt(i);
+            saveToFile();
+            return true;
+        }
+    }
+    return false;
+}
+
 AVL_Tree<Patient>& HospitalDatabase::getAllPatients()
 {
     return allPatients;
